@@ -1,11 +1,11 @@
 package pe.gob.pssannicolas.sistema_citas.controllers;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
+
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -18,12 +18,13 @@ import pe.gob.pssannicolas.sistema_citas.services.UserService;
 
 @RestController
 @RequestMapping("/api/v1/users")
+
 public class UserController {
     @Autowired
     private UserService userService;
 
     @GetMapping
-    public ArrayList<UserModel> findAllUsers() {
+    public List<UserModel> findAllUsers() {
         return userService.findAllUsers();
     }
 
