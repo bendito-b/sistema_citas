@@ -1,14 +1,28 @@
 spring:
   application:
-    name: "Sistema web para la gestion de citas medicas"
+    name: "sistema-citas-medicas" # Mejor sin espacios para logs y registros
+  
   datasource:
     url: "jdbc:mariadb://localhost:3306/citas_medicas?useSSL=false&serverTimezone=UTC"
     username: "root"
     password: "CjEsKIztlub64He9heXE"
     driver-class-name: org.mariadb.jdbc.Driver
+  
   jpa:
+    # Muestra las consultas SQL en la consola (útil para desarrollo)
+    show-sql: true 
+    open-in-view: false # Recomendado desactivar para rendimiento en producción
     hibernate:
-      ddl-auto: update
+      ddl-auto: update # ¡CUIDADO! Usa 'validate' o 'none' en producción
     properties:
       hibernate:
+        # Deja que Spring detecte el dialecto automáticamente, 
+        # o usa este genérico si tienes problemas:
         dialect: org.hibernate.dialect.MariaDBDialect
+        "[format_sql]": true # Formatea el SQL en la consola para que sea legible
+
+jwt:
+  # CRÍTICO: Esta clave debe tener al menos 32 caracteres para HS256
+  # He generado una aleatoria segura para ti aquí:
+  secret: "b1e72476a3e11ffdf5c8cdbd1e9b3f076c302c026fe5eee988c857680cfd02f3" #La contraseña demuestra quien lo creo
+  expiration: 10800000 # 3 horas en milisegundos

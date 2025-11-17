@@ -81,7 +81,7 @@ public class UserModel implements UserDetails {
 
         // Asignar roles basados en el privilegio
         switch (this.privilege) {
-            case 5: // Super Admin (admin)
+            case Roles.SUPER_ADMIN: // Super Admin (admin)
                 authorities.add(new SimpleGrantedAuthority("ROLE_SUPER_ADMIN"));
                 // Un Super Admin probablemente también es un Admin
                 authorities.add(new SimpleGrantedAuthority("ROLE_ADMIN"));
@@ -89,15 +89,15 @@ public class UserModel implements UserDetails {
                 authorities.add(new SimpleGrantedAuthority("ROLE_NURSE"));
                 authorities.add(new SimpleGrantedAuthority("ROLE_USER"));
                 break;
-            case 3: // Admin/Técnico
+            case Roles.ADMIN: // Admin/Técnico
                 authorities.add(new SimpleGrantedAuthority("ROLE_ADMIN"));
                 authorities.add(new SimpleGrantedAuthority("ROLE_USER"));
                 break;
-            case 2: // Doctor
+            case Roles.DOCTOR: // Doctor
                 authorities.add(new SimpleGrantedAuthority("ROLE_DOCTOR"));
                 authorities.add(new SimpleGrantedAuthority("ROLE_USER"));
                 break;
-            case 1: // Enfermera
+            case Roles.NURSE: // Enfermera
                 authorities.add(new SimpleGrantedAuthority("ROLE_NURSE"));
                 authorities.add(new SimpleGrantedAuthority("ROLE_USER"));
                 break;

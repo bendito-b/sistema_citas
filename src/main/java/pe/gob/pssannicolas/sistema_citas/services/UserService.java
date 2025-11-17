@@ -21,14 +21,16 @@ public class UserService {
     private BCryptPasswordEncoder passwordEncoder;
 
     /**
-     * Guarda un nuevo usuario o actualiza uno existente.
-     * Encripta la contraseña si es un usuario nuevo o si se ha cambiado.
-     * Este método es llamado por tu UserController (ej. en el endpoint /api/auth/registrar)
+     * Guarda un nuevo usuario.
+     * Encripta la contraseña
      */
-    public UserModel saveUser(UserModel user) {
+    public UserModel registerUser(UserModel user) {
         // Encripta la contraseña antes de guardar
-        // (Es importante que tu lógica de "registrar" llame a este método)
         user.setPassword(passwordEncoder.encode(user.getPassword()));
+        return usuarioRepository.save(user);
+    }
+
+    public UserModel updateUser(UserModel user) {
         return usuarioRepository.save(user);
     }
 
