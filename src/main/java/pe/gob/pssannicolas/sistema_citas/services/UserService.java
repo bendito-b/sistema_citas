@@ -103,4 +103,8 @@ public class UserService {
     public List<UserModel> findUsersByPrivilege(int privilege) {
         return usuarioRepository.findByPrivilege(privilege);
     }
+
+    public Optional<UserModel> findByUsername(String username) {
+        return usuarioRepository.findByUsername(username);
+    }
 }

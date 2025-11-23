@@ -1,33 +1,87 @@
-HELP.md
+# ----------------------------------------------------------------------
+# Build / Maven / Java Standard
+# ----------------------------------------------------------------------
 target/
-.mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
+*.class
 
-### STS ###
+# Maven Wrapper
+.mvn/wrapper/maven-wrapper.jar
+
+# Archivos generados por Maven release/build
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+
+# Archivos empaquetados
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# Logs y volcados de error de la JVM
+*.log
+logs/
+hs_err_pid*
+replay_pid*
+
+# Documentación generada por Spring Initializr
+HELP.md
+
+# ----------------------------------------------------------------------
+# Visual Studio Code
+# ----------------------------------------------------------------------
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+
+# Historial local de VS Code
+.history/
+*.vsix
+
+# ----------------------------------------------------------------------
+# IDE: IntelliJ IDEA
+# ----------------------------------------------------------------------
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# ----------------------------------------------------------------------
+# IDE: Eclipse / Spring Tool Suite
+# ----------------------------------------------------------------------
 .apt_generated
 .classpath
 .factorypath
 .project
-.settings
+.settings/
 .springBeans
 .sts4-cache
+bin/
 
-### IntelliJ IDEA ###
-.idea
-*.iws
-*.iml
-*.ipr
-
-### NetBeans ###
+# ----------------------------------------------------------------------
+# IDE: NetBeans
+# ----------------------------------------------------------------------
 /nbproject/private/
 /nbbuild/
 /dist/
 /nbdist/
 /.nb-gradle/
 build/
-!**/src/main/**/build/
-!**/src/test/**/build/
 
-### VS Code ###
-.vscode/
+# ----------------------------------------------------------------------
+# Configuración sensible y Entorno
+# ----------------------------------------------------------------------
+.env
+.DS_Store
+Thumbs.db

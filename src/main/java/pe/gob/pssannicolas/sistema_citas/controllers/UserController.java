@@ -2,6 +2,7 @@ package pe.gob.pssannicolas.sistema_citas.controllers;
 
 import java.lang.reflect.Field;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,6 +13,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
+import pe.gob.pssannicolas.sistema_citas.models.Roles;
 import pe.gob.pssannicolas.sistema_citas.models.UserModel;
 import pe.gob.pssannicolas.sistema_citas.services.UserService;
 
@@ -50,7 +52,7 @@ public class UserController {
                 .anyMatch(a -> a.getAuthority().equals("ROLE_SUPER_ADMIN"));
 
         // 2. REGLA DE ORO: Si no eres Super Admin, no puedes crear ni Admins ni Super Admins
-        if (!isSuperAdmin && newUser.getPrivilege() >= 3) { // Asumiendo 3=Admin, 5=Super
+        if (!isSuperAdmin && newUser.getPrivilege() >= Roles.ADMIN) { // Asumiendo 3=Admin, 5=Super
             return ResponseEntity.status(HttpStatus.FORBIDDEN)
                 .body("Error: Un Administrador no puede crear roles superiores o iguales a sí mismo.");
         }
@@ -62,8 +64,14 @@ public class UserController {
     // Permite si eres Admin/SuperAdmin O SI el UUID de la URL coincide con TU uuid
     @GetMapping("/{uuid}")
     @PreAuthorize("hasAnyRole('ADMIN', 'SUPER_ADMIN') or authentication.principal.uuid.toString() == #uuid")
-    public UserModel findUserByUuid(@PathVariable String uuid) {
-        return this.userService.findUserByUuid(UUID.fromString(uuid)).orElse(null);
+    public ResponseEntity<?> findUserByUuid(@PathVariable String uuid) {
+        
+        Optional<UserModel> user = this.userService.findUserByUuid(UUID.fromString(uuid));
+        if (user.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Usuario no encontrado");
+        }
+        return ResponseEntity.ok(user);
+        
     }
 
     @PutMapping("/{uuid}")
@@ -72,6 +80,23 @@ public class UserController {
         // 1. Buscar usuario existente
         UserModel existingUser = userService.findUserByUuid(UUID.fromString(uuid)).orElse(null);
         if (existingUser == null) return ResponseEntity.notFound().build();
+        
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        boolean isSuperAdmin = auth.getAuthorities().stream()
+                .anyMatch(a -> a.getAuthority().equals("ROLE_SUPER_ADMIN"));
+        boolean isAdmin = auth.getAuthorities().stream()
+                .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
+
+
+        if (!isSuperAdmin && userUpdates.getPrivilege() >= Roles.ADMIN) { // Asumiendo 3=Admin, 5=Super
+            return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                .body("Error: Un Administrador no puede crear roles superiores o iguales a sí mismo.");
+        }
+
+        if (!isAdmin && userUpdates.getPrivilege() != existingUser.getPrivilege()) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                .body("Error: No puedes cambiar tu propio nivel de privilegio.");
+        }
 
         // 2. Actualizar SOLO campos permitidos
         copyNonNullFields(userUpdates, existingUser);
@@ -134,26 +159,36 @@ public class UserController {
 
     // Copia los campos de un objeto a otro, excepto los que sean null
     private void copyNonNullFields(UserModel source, UserModel target) {
-    List<String> camposIgnorados = List.of("id", "uuid", "password");
+        List<String> camposIgnorados = List.of("id", "uuid", "password");
 
-    for (Field field : UserModel.class.getDeclaredFields()) {
-        try {
-            field.setAccessible(true);
+        for (Field field : UserModel.class.getDeclaredFields()) {
+            try {
+                field.setAccessible(true);
 
-            // Ignorar campos
-            if (camposIgnorados.contains(field.getName())) continue;
+                // Ignorar campos
+                if (camposIgnorados.contains(field.getName())) continue;
 
-            Object valor = field.get(source);
+                Object valor = field.get(source);
 
-            // Copiar solo si NO es null
-            if (valor != null) {
-                field.set(target, valor);
+                // Copiar solo si NO es null
+                if (valor != null) {
+                    field.set(target, valor);
+                }
+
+            } catch (IllegalAccessException e) {
+                throw new RuntimeException("Error copiando campos", e);
             }
-
-        } catch (IllegalAccessException e) {
-            throw new RuntimeException("Error copiando campos", e);
         }
     }
-}
+
+    @GetMapping("/find/{username}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'SUPER_ADMIN')")
+    public ResponseEntity<?> findByUsername( @PathVariable String username) {
+        Optional<UserModel> user = this.userService.findByUsername(username);
+        if (user.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Usuario no encontrado");
+        }
+        return ResponseEntity.ok(user);
+    }
 
 }
