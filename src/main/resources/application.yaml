@@ -3,22 +3,31 @@ spring:
     name: "sistema-citas-medicas"
   
   datasource:
-    url: "${DB_URL}?useSSL=false&serverTimezone=UTC"
+    # IMPORTANTE: createDatabaseIfNotExist=true hace que el driver cree la BD si no existe
+    url: "${DB_URL}?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true"
     username: ${DB_USER}
     password: ${DB_PASSWORD}
     driver-class-name: org.mariadb.jdbc.Driver
   
   jpa:
     show-sql: true 
-    open-in-view: false # Recomendado desactivar para rendimiento en producción
+    open-in-view: false
     hibernate:
-      ddl-auto: ${DB_DDL}
+      # Cambiamos a 'validate' para que Hibernate NO modifique la BD, solo Flyway lo hará
+      ddl-auto: validate
     properties:
       hibernate:
         dialect: org.hibernate.dialect.MariaDBDialect
         format_sql: true
 
+  # Configuración de Flyway
+  flyway:
+    enabled: true
+    # Crea la tabla de historial si no existe
+    baseline-on-migrate: true 
+    # Ubicación de los scripts (por defecto es esta ruta)
+    #locations: classpath:db/migration
+
 jwt:
-  # CRÍTICO: Esta clave debe tener al menos 32 caracteres para HS256
-  secret: ${JWT_SECRET} #Pista: La contraseña demuestra quien lo creo
-  expiration: 10800000 # 3 horas en milisegundos
+  secret: ${JWT_SECRET}
+  expiration: 10800000

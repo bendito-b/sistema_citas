@@ -1,7 +1,5 @@
 package pe.gob.pssannicolas.sistema_citas.models;
 
-import java.time.Duration;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -25,33 +23,34 @@ import lombok.ToString;
 @NoArgsConstructor
 @ToString
 @Entity
-@Table(name = "persons_cache")
-public class PersonCacheModel {
+@Table(name = "persons")
+public class PersonModel {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
-    @Column(nullable = false, updatable = false)
+
+    @Column(name = "document_number", nullable = false, updatable = false)
     private String documentNumber;
+
     private String gender;
-    @Column(nullable = false, updatable = false)
+
+    @Column( name = "document_type", nullable = false, updatable = false)
     private String documentType;
+
     private String names;
     private String surnames;
-    @ToString.Exclude
-    private LocalDateTime lastConsult;
+    private String phone;
+    private boolean active = true;
 
-    public PersonCacheModel(String documentNumber, String gender, String documentType, String names, String surnames) {
+    public PersonModel(String documentNumber, String gender, String documentType, String names, String surnames, String phone) {
         this.documentNumber = documentNumber;
         this.gender = gender;
         this.documentType = documentType;
         this.names = names;
         this.surnames = surnames;
-        this.lastConsult = LocalDateTime.now();
-    }
-
-    public int getDaysSinceLastConsult(){
-        if (this.lastConsult == null) return 30;
-        return (int) Duration.between(this.lastConsult, LocalDateTime.now()).toDays();
+        this.phone = phone;
+        this.active = true;
     }
 
     @JsonIgnore

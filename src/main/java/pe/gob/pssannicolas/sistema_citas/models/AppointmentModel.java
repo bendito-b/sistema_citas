@@ -1,6 +1,7 @@
 package pe.gob.pssannicolas.sistema_citas.models;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
+import java.time.LocalTime;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -23,15 +24,23 @@ import lombok.ToString;
 @Entity
 @Table(name = "appointments")
 public class AppointmentModel {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
-    private LocalDateTime date;
+
+    private LocalDate day; // Date en DB
+    private LocalTime hour; // Time en DB
+
+    // RELACIÓN: appointments.doctor_id -> doctors.id
     @ManyToOne
     @JoinColumn(name = "doctor_id", nullable = false)
     private DoctorModel doctor;
+
+    // RELACIÓN: appointments.person_id -> persons_cache.id
     @ManyToOne
     @JoinColumn(name = "person_id", nullable = false)
-    private PersonCacheModel person;
-    private boolean active;
+    private PersonModel person;
+
+    private boolean active = true;
 }

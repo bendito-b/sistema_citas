@@ -29,20 +29,26 @@ import lombok.ToString;
 @Entity
 @Table(name = "doctors")
 public class DoctorModel {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
+
+    // RELACIÓN: doctors.id_person -> persons.id
     @OneToOne
-    @JoinColumn(name = "user_id", nullable = false, unique = true)
-    private UserModel user;
+    @JoinColumn(name = "id_person", nullable = false, unique = true)
+    private PersonModel person;
+
+    @Column(nullable = false)
     private String specialty;
+
     @Column(nullable = false)
     private boolean active = true;
 
     @JsonIgnore
     @ToString.Exclude
     @OneToMany(mappedBy = "doctor", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<DoctorScheduleModel> schedule = new ArrayList<>();
+    private List<DoctorScheduleModel> schedules = new ArrayList<>();
 
     @JsonIgnore
     @ToString.Exclude
