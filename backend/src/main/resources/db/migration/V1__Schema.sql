@@ -31,9 +31,9 @@ CREATE TABLE IF NOT EXISTS users (
     CONSTRAINT fk_users_person FOREIGN KEY (id_person) REFERENCES persons(id)
 );
 
--- 3. Tabla: pacients (Nota: Respetando el @Table(name="pacients") de tu código)
+-- 3. Tabla: patients (Nota: Respetando el @Table(name="patients") de tu código)
 -- Dependencias: persons
-CREATE TABLE IF NOT EXISTS pacients (
+CREATE TABLE IF NOT EXISTS patients (
     id INT AUTO_INCREMENT PRIMARY KEY,
     id_person INT NOT NULL UNIQUE,
     history VARCHAR(20) NOT NULL UNIQUE,
@@ -42,7 +42,7 @@ CREATE TABLE IF NOT EXISTS pacients (
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     
-    CONSTRAINT fk_pacients_person FOREIGN KEY (id_person) REFERENCES persons(id)
+    CONSTRAINT fk_patients_person FOREIGN KEY (id_person) REFERENCES persons(id)
 );
 
 -- 4. Tabla: doctors
@@ -76,9 +76,9 @@ CREATE TABLE IF NOT EXISTS appointments (
     day DATE,      -- LocalDate
     hour TIME,     -- LocalTime
     doctor_id INT NOT NULL,
-    person_id INT NOT NULL, -- Apunta a persons, no a pacients, según tu código
+    patient_id INT NOT NULL, -- Apunta a persons, no a patients, según tu código
     active BOOLEAN DEFAULT TRUE,
     
     CONSTRAINT fk_appointments_doctor FOREIGN KEY (doctor_id) REFERENCES doctors(id),
-    CONSTRAINT fk_appointments_person FOREIGN KEY (person_id) REFERENCES persons(id)
+    CONSTRAINT fk_appointments_patient FOREIGN KEY (patient_id) REFERENCES patients(id)
 );

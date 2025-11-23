@@ -4,13 +4,19 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import pe.gob.pssannicolas.sistema_citas.models.PersonModel;
 import pe.gob.pssannicolas.sistema_citas.repositories.PersonRepository;
 
+@Service
 public class PersonService {
     @Autowired
     private PersonRepository personaRepository; // Usamos el JpaRepository
+
+    public Optional<PersonModel> findPersonById(int id) {
+        return personaRepository.findById(id);
+    }
 
     public PersonModel registerPerson(PersonModel person) {
         return personaRepository.save(person);
@@ -59,4 +65,7 @@ public class PersonService {
         return personaRepository.findBySurnames(surnames);
     }
     
+    public List<PersonModel> findAllPersons() {
+        return personaRepository.findAll();
+    }
 }

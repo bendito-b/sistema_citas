@@ -52,6 +52,6 @@ public class DoctorModel {
 
     @JsonIgnore
     @ToString.Exclude
-    @OneToMany(mappedBy = "doctor", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "doctor", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     private List<AppointmentModel> appointments = new ArrayList<>();
 }

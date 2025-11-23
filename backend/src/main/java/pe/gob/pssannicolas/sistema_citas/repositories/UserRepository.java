@@ -10,7 +10,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Repository
-// Usa tu UserModel y el tipo de ID (Integer, basado en 'int id')
 public interface UserRepository extends JpaRepository<UserModel, Integer> {
 
     /**
@@ -18,10 +17,7 @@ public interface UserRepository extends JpaRepository<UserModel, Integer> {
      * Spring Data JPA creará la consulta automáticamente.
      * Es crucial para el UserDetailsService.
      */
-    // Devuelve tu UserModel
     Optional<UserModel> findByUsername(String username);
-
-    // --- MÉTODOS AÑADIDOS DE TU REPOSITORIO ---
 
     /**
      * Busca un usuario por su UUID.

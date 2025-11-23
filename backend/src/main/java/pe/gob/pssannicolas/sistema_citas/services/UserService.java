@@ -9,13 +9,12 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import pe.gob.pssannicolas.sistema_citas.models.UserModel;
-// Importamos el repositorio correcto (JpaRepository)
 import pe.gob.pssannicolas.sistema_citas.repositories.UserRepository;
 
 @Service
 public class UserService {
     @Autowired
-    private UserRepository usuarioRepository; // Usamos el JpaRepository
+    private UserRepository usuarioRepository; 
 
     @Autowired
     private BCryptPasswordEncoder passwordEncoder;

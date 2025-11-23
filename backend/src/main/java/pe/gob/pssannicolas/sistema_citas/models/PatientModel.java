@@ -1,5 +1,10 @@
 package pe.gob.pssannicolas.sistema_citas.models;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -9,7 +14,7 @@ import lombok.*;
 @AllArgsConstructor
 @ToString
 @Entity
-@Table(name = "pacients")
+@Table(name = "patients")
 public class PatientModel {
 
     @Id
@@ -46,4 +51,9 @@ public class PatientModel {
     protected void onUpdate() {
         this.updatedAt = java.time.LocalDateTime.now();
     }
+
+    @JsonIgnore
+    @ToString.Exclude
+    @OneToMany(mappedBy = "patient", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    private List<AppointmentModel> appointments = new ArrayList<>();
 }

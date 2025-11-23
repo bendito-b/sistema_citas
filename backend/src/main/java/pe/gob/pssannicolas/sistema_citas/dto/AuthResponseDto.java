@@ -3,7 +3,7 @@ package pe.gob.pssannicolas.sistema_citas.dto;
 import java.util.Collection;
 import org.springframework.security.core.GrantedAuthority;
 
-// DTO para enviar la respuesta de autenticación (el token y datos del usuario)
+// DTO para enviar la respuesta de autenticación
 public class AuthResponseDto {
     private String token;
     private String username;

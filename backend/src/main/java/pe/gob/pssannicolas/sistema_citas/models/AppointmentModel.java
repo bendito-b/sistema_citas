@@ -39,8 +39,8 @@ public class AppointmentModel {
 
     // RELACIÓN: appointments.person_id -> persons_cache.id
     @ManyToOne
-    @JoinColumn(name = "person_id", nullable = false)
-    private PersonModel person;
+    @JoinColumn(name = "patient_id", nullable = false)
+    private PatientModel patient;
 
     private boolean active = true;
 }
