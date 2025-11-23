@@ -1,15 +1,14 @@
 {
-    "version": "0.0.3",
     "configurations": [
         {
             "type": "java",
             "name": "Spring Boot-SistemaWebParaLaGestionDeCitasMedicasApplication<sistema-citas>",
             "request": "launch",
-            "cwd": "${workspaceFolder}",
+            "cwd": "${workspaceFolder}/backend",
             "mainClass": "pe.gob.pssannicolas.sistema_citas.SistemaWebParaLaGestionDeCitasMedicasApplication",
             "projectName": "sistema-citas",
             "args": "",
-            "envFile": "${workspaceFolder}/.env"
+            "envFile": "${workspaceFolder}/backend/.env"
         }
     ]
 }

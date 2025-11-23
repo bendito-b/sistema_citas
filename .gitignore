@@ -1,21 +1,51 @@
-# ----------------------------------------------------------------------
-# Build / Maven / Java Standard
-# ----------------------------------------------------------------------
-target/
-*.class
+# ======================================================================
+# 1. SEGURIDAD Y SISTEMA
+# ======================================================================
+**/.env
+**/.env.local
+**/.env.*.local
+
+# Archivos del sistema operativo
+**/.DS_Store
+**/Thumbs.db
+**/*.log
+logs/
+
+# ======================================================================
+# 2. VISUAL STUDIO CODE
+# ======================================================================
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+
+# Historial local
+.history/
+*.vsix
+
+# ======================================================================
+# 3. BACKEND (Spring Boot / Maven / Java)
+# ======================================================================
+# Carpeta de compilación
+backend/target/
+
+# Archivos compilados sueltos
+backend/**/*.class
 
 # Maven Wrapper
-.mvn/wrapper/maven-wrapper.jar
+backend/.mvn/wrapper/maven-wrapper.jar
 
-# Archivos generados por Maven release/build
-pom.xml.tag
-pom.xml.releaseBackup
-pom.xml.versionsBackup
-pom.xml.next
-release.properties
-dependency-reduced-pom.xml
-buildNumber.properties
-.mvn/timing.properties
+# Archivos temporales de Maven
+backend/pom.xml.tag
+backend/pom.xml.releaseBackup
+backend/pom.xml.versionsBackup
+backend/pom.xml.next
+backend/release.properties
+backend/dependency-reduced-pom.xml
+backend/buildNumber.properties
+backend/.mvn/timing.properties
 
 # Archivos empaquetados
 *.jar
@@ -25,63 +55,49 @@ buildNumber.properties
 *.tar.gz
 *.rar
 
-# Logs y volcados de error de la JVM
-*.log
-logs/
+# Logs de error de Java
 hs_err_pid*
 replay_pid*
 
-# Documentación generada por Spring Initializr
-HELP.md
+# Documentación autogenerada
+backend/HELP.md
 
-# ----------------------------------------------------------------------
-# Visual Studio Code
-# ----------------------------------------------------------------------
-.vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
-!.vscode/*.code-snippets
+# Configuración de Eclipse/STS
+backend/.classpath
+backend/.project
+backend/.settings/
+backend/.springBeans
+backend/bin/
 
-# Historial local de VS Code
-.history/
-*.vsix
+# ======================================================================
+# 4. FRONTEND (Angular / Node.js)
+# ======================================================================
+frontend/node_modules/
 
-# ----------------------------------------------------------------------
-# IDE: IntelliJ IDEA
-# ----------------------------------------------------------------------
+# Carpeta de producción
+frontend/dist/
+
+# Archivos temporales de Angular
+frontend/.angular/
+frontend/.sass-cache/
+frontend/connect.lock
+frontend/coverage/
+frontend/libpeerconnection.log
+frontend/npm-debug.log
+frontend/testem.log
+frontend/yarn-error.log
+
+# ======================================================================
+# 5. OTROS IDEs (IntelliJ, NetBeans) - Globales
+# ======================================================================
 .idea/
 *.iws
 *.iml
 *.ipr
 out/
-
-# ----------------------------------------------------------------------
-# IDE: Eclipse / Spring Tool Suite
-# ----------------------------------------------------------------------
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings/
-.springBeans
-.sts4-cache
-bin/
-
-# ----------------------------------------------------------------------
-# IDE: NetBeans
-# ----------------------------------------------------------------------
 /nbproject/private/
 /nbbuild/
 /dist/
 /nbdist/
 /.nb-gradle/
 build/
-
-# ----------------------------------------------------------------------
-# Configuración sensible y Entorno
-# ----------------------------------------------------------------------
-.env
-.DS_Store
-Thumbs.db
