@@ -1,0 +1,7 @@
+{
+  "recommendations": [
+    "angular.ng-template", // Angular Language Service
+    "bradlc.vscode-tailwindcss", // Tailwind
+    "esbenp.prettier-vscode" // Prettier
+  ]
+}

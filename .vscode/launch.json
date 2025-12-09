@@ -1,4 +1,5 @@
 {
+    "version": "0.1.1",
     "configurations": [
         {
             "type": "java",
@@ -9,6 +10,14 @@
             "projectName": "sistema-citas",
             "args": "",
             "envFile": "${workspaceFolder}/backend/.env"
+        },
+        {
+            "name": "Frontend (Debug Chrome)",
+            "type": "chrome",
+            "request": "launch",
+            "url": "http://localhost:4200",
+            "webRoot": "${workspaceFolder}/frontend",
+            "preLaunchTask": "npm: start"
         }
     ]
 }

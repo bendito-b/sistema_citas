@@ -28,6 +28,10 @@ public class PatientService {
         return patientRepository.findById(id);
     }
 
+    public List<PatientModel> findAllPatients() {
+        return patientRepository.findAll();
+    }
+
     public PatientModel registerPatient(PatientModel patient) {
         return patientRepository.save(patient);
     }

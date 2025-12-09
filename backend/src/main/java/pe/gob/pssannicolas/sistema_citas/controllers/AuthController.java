@@ -17,7 +17,7 @@ import pe.gob.pssannicolas.sistema_citas.services.JwtTokenService;
 
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin // Opcional: para permitir peticiones desde tu frontend en otro dominio
+@CrossOrigin(origins = "http://localhost:4200") // tambien probe con origins = "*"
 public class AuthController {
 
     @Autowired

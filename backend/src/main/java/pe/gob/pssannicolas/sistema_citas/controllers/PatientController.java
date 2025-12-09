@@ -74,6 +74,12 @@ public class PatientController {
     // LECTURA (GET)
     // ==============================================================
 
+    @GetMapping
+    @PreAuthorize("hasAnyRole('ADMIN', 'SUPER_ADMIN', 'DOCTOR', 'NURSE')")
+    public List<PatientModel> findAllPatients() {
+        return patientService.findAllPatients();
+    }
+
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyRole('ADMIN', 'SUPER_ADMIN', 'DOCTOR', 'NURSE')")
     public ResponseEntity<?> findPatientById(@PathVariable int id) {
