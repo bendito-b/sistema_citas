@@ -1,0 +1,38 @@
+<aside class="w-64 bg-teal-800 text-white hidden md:flex flex-col shadow-2xl h-full">
+  <div class="p-6 flex items-center space-x-3 border-b border-teal-700">
+    <div class="h-8 w-8 bg-teal-500 rounded-full flex items-center justify-center font-bold">
+      SN
+    </div>
+    <span class="font-bold text-lg tracking-wide">San Nicolás</span>
+  </div>
+
+  <nav class="flex-1 py-6 px-3 space-y-1">
+    @for (item of menuItems; track item.label) {
+    <a
+      [routerLink]="item.path"
+      routerLinkActive="bg-teal-900 text-white"
+      class="text-teal-100 hover:bg-teal-700 hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-md transition-colors duration-150"
+    >
+      <i [class]="item.iconClass" class="mr-3 h-5 w-5"></i>
+      {{ item.label }}
+    </a>
+    }
+  </nav>
+
+  <div class="p-4 border-t border-teal-700">
+    <button
+      (click)="logout()"
+      class="w-full flex items-center px-2 py-2 text-sm font-medium text-teal-100 hover:text-white hover:bg-teal-700 rounded-md active:scale-95 transition hover:cursor-pointer"
+    >
+      <svg class="mr-3 h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+        />
+      </svg>
+      Cerrar Sesión
+    </button>
+  </div>
+</aside>

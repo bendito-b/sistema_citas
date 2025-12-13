@@ -1,17 +1,20 @@
 import { Component, inject } from '@angular/core';
-import { AuthService } from '../../services/auth';
+import { AuthService } from '../../core/services/auth';
+import { StatCard } from '../../shared/components/stat-card/stat-card';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [],
+  imports: [StatCard],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })
 export class Dashboard {
   private authService = inject(AuthService);
-  userData = this.authService.currentUser;
+  currentUser = this.authService.currentUser;
 
-  logout() {
-    this.authService.logout();
+  get mainRole(): string {
+    const roles = this.currentUser()?.authorities;
+    if (!roles?.length) return 'Usuario';
+    return roles[0].authority.replace('ROLE_', '');
   }
 }

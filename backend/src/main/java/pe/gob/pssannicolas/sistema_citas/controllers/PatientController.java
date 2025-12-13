@@ -14,6 +14,9 @@ import pe.gob.pssannicolas.sistema_citas.models.PatientModel;
 import pe.gob.pssannicolas.sistema_citas.models.PersonModel;
 import pe.gob.pssannicolas.sistema_citas.services.PatientService;
 import pe.gob.pssannicolas.sistema_citas.services.PersonService;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 @RestController
 @RequestMapping("/api/v1/patients")

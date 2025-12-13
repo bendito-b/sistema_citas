@@ -26,6 +26,10 @@ public class DoctorService {
     @Autowired
     private AppointmentRepository appointmentRepository;
 
+    public List<DoctorModel> findAllDoctors() {
+        return doctorRepository.findAll();
+    }
+
     public DoctorModel registerDoctor(DoctorModel doctor) {
         return doctorRepository.save(doctor);
     }

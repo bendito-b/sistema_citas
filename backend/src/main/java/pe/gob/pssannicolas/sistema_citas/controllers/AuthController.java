@@ -17,7 +17,7 @@ import pe.gob.pssannicolas.sistema_citas.services.JwtTokenService;
 
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin(origins = "http://localhost:4200") // tambien probe con origins = "*"
+@CrossOrigin(origins = "*") // tambien probe con origins = "*"
 public class AuthController {
 
     @Autowired

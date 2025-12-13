@@ -1,0 +1,26 @@
+<header class="bg-white shadow-sm z-10 h-16 flex items-center justify-between px-6">
+  <h1 class="text-xl font-bold text-slate-800">{{ pageTitle }}</h1>
+
+  <div class="flex items-center space-x-4">
+    @if (user) {
+    <div class="flex items-center">
+      <div
+        class="h-8 w-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-700 font-bold border border-indigo-200"
+      >
+        {{ userInitials }}
+      </div>
+
+      <div
+        class="ml-2 text-sm font-medium text-slate-600 sm:block flex flex-col items-start leading-tight"
+      >
+        <span>
+          <span class="font-bold text-indigo-700">{{ userDisplayTitle }}</span>
+          {{ user.names }} {{ user.surnames }}
+        </span>
+
+        <span class="text-xs text-slate-400">{{ user.username }}</span>
+      </div>
+    </div>
+    }
+  </div>
+</header>

@@ -26,6 +26,12 @@ public class DoctorController {
     @Autowired
     private PersonService personService;
 
+    @GetMapping
+    @PreAuthorize("hasAnyRole('ADMIN', 'SUPER_ADMIN', 'DOCTOR', 'NURSE')")
+    public List<DoctorModel> findAllDoctors(@RequestParam(required = false) String search) {
+        return doctorService.findAllDoctors();
+    }
+
     // ==============================================================
     // CREACIÓN (POST)
     // ==============================================================
